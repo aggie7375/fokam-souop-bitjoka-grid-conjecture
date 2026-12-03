@@ -1,0 +1,102 @@
+VERIFICATION LOG — Fokam Souop-Bitjoka Grid Conjecture (Problem 6)
+Status: PROVED AND LEAN VERIFIED
+========================================================================
+
+## 1. Independent Standard-Library Verifier (python3 verify.py)
+Command: ['python3', 'verify.py']
+Exit code: 0 | Wall time: 0.90s
+--- STDOUT ---
+=== 1. Verifying Proposition 4.4 witnesses for r = 3..20 ===
+  r= 3: N= 15 = r(r+2), d=4, edges=12, nonedges=24 -> PASS
+  r= 4: N= 24 = r(r+2), d=4, edges=24, nonedges=96 -> PASS
+  r= 5: N= 35 = r(r+2), d=4, edges=40, nonedges=260 -> PASS
+  r= 6: N= 48 = r(r+2), d=4, edges=60, nonedges=570 -> PASS
+  r= 7: N= 63 = r(r+2), d=4, edges=84, nonedges=1092 -> PASS
+  r= 8: N= 80 = r(r+2), d=4, edges=112, nonedges=1904 -> PASS
+  r=10: N=120 = r(r+2), d=4, edges=180, nonedges=4770 -> PASS
+  r=15: N=255 = r(r+2), d=4, edges=420, nonedges=24780 -> PASS
+  r=20: N=440 = r(r+2), d=4, edges=760, nonedges=79040 -> PASS
+  All r = 3..20 witnesses PASSED.
+
+=== 2. Running adversarial mutation tests on verifier ===
+  Mutation 1 (duplicate label): REJECTED as expected
+  Mutation 2 (zero in S): REJECTED as expected
+  Mutation 3 (broken inverse closure): REJECTED as expected
+  Mutation 4 (diagonal false edge): REJECTED as expected
+  Mutation 5 (N=34 wraparound false edge): REJECTED as expected
+  Mutation 6 (single vertex perturbation): REJECTED as expected
+
+=== 3. Verifying Erdős-Kelly degree restrictions for r = 3..200 ===
+  All (r, N, d) with 3 <= r <= 200, N < r(r+2), d > 4: [(3, 14, 5, False), (3, 14, 6, True), (5, 34, 5, True)]
+  Exact match: ONLY (3,14,5), (3,14,6) [tight], and (5,34,5) [tight] allow d > 4.
+
+=== 4. Exact-arithmetic verification of finite exceptional cases ===
+  r=3, Gamma=(12,), d=4: checked all 10 connection sets -> 0 embeddings (PASS)
+  r=3, Gamma=(2, 6), d=4: checked all 18 connection sets -> 0 embeddings (PASS)
+  r=3, Gamma=(13,), d=4: checked all 15 connection sets -> 0 embeddings (PASS)
+  r=3, Gamma=(14,), d=4: checked all 15 connection sets -> 0 embeddings (PASS)
+  r=3, Gamma=(14,), d=5: checked all 15 connection sets -> 0 embeddings (PASS)
+  r=3, Gamma=(14,), d=6: checked all 20 connection sets -> 0 embeddings (PASS)
+  Total r=3 connection sets exhaustively refuted: 93
+  r=5, Gamma=(34,), d=5: all 120 connection sets refuted (104 by E_17 band parity 5 nmid 8, 16 by P_3xP_3 local obstruction) -> PASS
+
+=== 5. Verifying lattice packing set K_r and non-divisibility for r = 3..100 ===
+  All lattice packing properties verified for r = 3..100 (PASS).
+
+ALL INDEPENDENT STANDARD-LIBRARY VERIFICATIONS PASSED.
+
+## 2. Parallel Computational Search Suite (python3 search.py --workers 4)
+Command: ['python3', 'search.py', '--workers', '4']
+Exit code: 0 | Wall time: 11.51s
+--- STDOUT ---
+Hardware: 4 logical CPUs; running with workers=4, timeout=60.0s
+=== Strategy A: Exhaustive HNF affine lattice search for r = 3..10 ===
+  r= 3: N in [12, 14] -> 0 lattices; N=15 -> 2 lattices (0.000s)
+  r= 4: N in [20, 23] -> 0 lattices; N=24 -> 2 lattices (0.000s)
+  r= 5: N in [30, 34] -> 0 lattices; N=35 -> 2 lattices (0.000s)
+  r= 6: N in [42, 47] -> 0 lattices; N=48 -> 2 lattices (0.000s)
+  r= 7: N in [56, 62] -> 0 lattices; N=63 -> 2 lattices (0.001s)
+  r= 8: N in [72, 79] -> 0 lattices; N=80 -> 2 lattices (0.001s)
+  r= 9: N in [90, 98] -> 0 lattices; N=99 -> 2 lattices (0.002s)
+  r=10: N in [110, 119] -> 0 lattices; N=120 -> 2 lattices (0.003s)
+
+=== Strategy B1: Complete SAT check for r = 3, N = 12..15 ===
+  r=3, N=12, Z_12        : UNSAT (0.017s)
+  r=3, N=12, Z_2 x Z_6   : UNSAT (0.019s)
+  r=3, N=13, Z_13        : UNSAT (0.025s)
+  r=3, N=14, Z_14        : UNSAT (0.037s)
+  r=3, N=15, Z_15        : SAT (0.012s)
+
+=== Strategy B2: Parallel SAT check for r = 5, N = 34, d = 5 (120 S on Z_34, workers=4) ===
+  Results: UNSAT=120, SAT=0, TIMEOUT=0 (2.67s wall)
+
+=== Strategy B3: Parallel degree-4 SAT check for r = 5, N = 30..34 (workers=4) ===
+  r=5, N=30, Z_30                      :    91 deg-4 sets,   54 triangle-free generating -> UNSAT=54, SAT=0, TIMEOUT=0
+  r=5, N=31, Z_31                      :   105 deg-4 sets,   90 triangle-free generating -> UNSAT=90, SAT=0, TIMEOUT=0
+  r=5, N=32, Z_32                      :   105 deg-4 sets,   76 triangle-free generating -> UNSAT=76, SAT=0, TIMEOUT=0
+  r=5, N=32, Z_2 x Z_16                :   133 deg-4 sets,   64 triangle-free generating -> UNSAT=64, SAT=0, TIMEOUT=0
+  r=5, N=32, Z_4 x Z_8                 :   133 deg-4 sets,   48 triangle-free generating -> UNSAT=48, SAT=0, TIMEOUT=0
+  r=5, N=32, Z_2 x Z_2 x Z_8           :   353 deg-4 sets,   96 triangle-free generating -> UNSAT=96, SAT=0, TIMEOUT=0
+  r=5, N=32, Z_2 x Z_4 x Z_4           :   353 deg-4 sets,    0 triangle-free generating -> UNSAT=0, SAT=0, TIMEOUT=0
+  r=5, N=32, Z_2 x Z_2 x Z_2 x Z_4     :  2233 deg-4 sets,    0 triangle-free generating -> UNSAT=0, SAT=0, TIMEOUT=0
+  r=5, N=32, Z_2 x Z_2 x Z_2 x Z_2 x Z_2: 31465 deg-4 sets,    0 triangle-free generating -> UNSAT=0, SAT=0, TIMEOUT=0
+  r=5, N=33, Z_33                      :   120 deg-4 sets,   85 triangle-free generating -> UNSAT=85, SAT=0, TIMEOUT=0
+  r=5, N=34, Z_34                      :   120 deg-4 sets,   84 triangle-free generating -> UNSAT=84, SAT=0, TIMEOUT=0
+  All 11 abelian groups of orders 30..34 (35211 deg-4 sets, 597 SAT-solved) -> 100% UNSAT (8.52s wall)
+
+Benchmark: wall=11.33s, total_cpu=40.63s, peak_rss=60.9 MiB
+ALL COMPUTATIONAL SEARCHES COMPLETED WITH ZERO COUNTEREXAMPLES AND ZERO TIMEOUTS.
+
+## 3. Lean 4 Toolchain & Static Axiom/Sorry Audit
+Command: ['bash', '-c', 'export PATH="$HOME/.elan/bin:$PATH" && lean --version && wc -l GridConjecture.lean && (grep -nE "\\b(sorry|admit|native_decide|ofReduceBool|implemented_by|unsafe)\\b|^axiom " GridConjecture.lean || echo "STATIC AUDIT: PASS (zero forbidden tokens)")']
+Exit code: 0 | Wall time: 0.11s
+--- STDOUT ---
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+3445 GridConjecture.lean
+STATIC AUDIT: PASS (zero forbidden tokens)
+
+## 4. Lean 4 Formal Verification (lake env lean GridConjecture.lean)
+Command: ['bash', '-c', 'export PATH="$HOME/.elan/bin:$PATH" && lake env lean GridConjecture.lean']
+Exit code: 0 | Wall time: 486.65s
+--- STDOUT ---
+'GridConjecture.fokam_souop_bitjoka_grid_conjecture' depends on axioms: [propext, Classical.choice, Quot.sound]

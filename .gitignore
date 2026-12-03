@@ -1,0 +1,7 @@
+.lake/
+.bg-logs/
+__pycache__/
+*.pyc
+*.pyo
+*.jsonl
+sources/
