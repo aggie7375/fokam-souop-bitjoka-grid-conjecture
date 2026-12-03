@@ -1,0 +1,67 @@
+name: Verify Lean 4 Proof and Python Suite
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  python-verify:
+    name: Independent Python Verifier (stdlib)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run independent exact-arithmetic verifier
+        run: python3 verify.py
+
+  lean-verify:
+    name: Lean 4 Formal Proof & Axiom Audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install elan
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Show Lean toolchain version
+        run: lean --version
+
+      - name: Static audit (no sorry, admit, axiom, native_decide)
+        run: |
+          if grep -nE '\b(sorry|admit|native_decide|ofReduceBool|implemented_by|unsafe)\b|^axiom ' GridConjecture.lean; then
+            echo "ERROR: Forbidden token found in GridConjecture.lean"
+            exit 1
+          fi
+          echo "STATIC AUDIT: PASS (zero forbidden tokens)"
+
+      - name: Fetch prebuilt Mathlib4 cache
+        run: lake exe cache get
+
+      - name: Compile GridConjecture.lean and verify axiom dependencies
+        run: |
+          set -euo pipefail
+          lake env lean GridConjecture.lean 2>&1 | tee lean_output.txt
+          EXPECTED="'GridConjecture.fokam_souop_bitjoka_grid_conjecture' depends on axioms: [propext, Classical.choice, Quot.sound]"
+          if ! grep -Fxq "$EXPECTED" lean_output.txt; then
+            echo "ERROR: Expected axiom line not found!"
+            echo "Expected: $EXPECTED"
+            exit 1
+          fi
+          if grep -Eq 'warning:|error:|sorryAx|Lean\.ofReduceBool' lean_output.txt; then
+            echo "ERROR: Warnings, errors, or forbidden axioms detected in Lean output!"
+            exit 1
+          fi
+          echo "LEAN 4 VERIFICATION & AXIOM AUDIT: PASS"
