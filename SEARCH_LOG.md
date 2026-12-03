@@ -4,7 +4,8 @@ This log documents all computational searches, algebraic checks, exact SAT runs,
 
 ## Environment and Software
 
-- **Hardware**: 4-vCPU Linux workspace, 15 GiB RAM (CPU-only; no GPU required).
+- **Primary workspace hardware**: 4-vCPU Linux workspace, 15.61 GiB RAM (CPU-only; no GPU required).
+- **Dedicated scaling benchmark node**: `cpu-32c128g` (`d9ecddaa08b141cda26eff284c83b2d4`), 32 logical CPUs, 119.19 GiB RAM (128 GB nominal), `$1.46/hr`.
 - **Python**: Python 3 (`/opt/userenv/.venv/bin/python3`).
 - **SAT solver**: CaDiCaL 1.9.5 (`pysat.solvers.Cadical195`) via `python-sat`, with Sinz sequential-counter cardinality encoding (`pysat.card.EncType.seqcounter`).
 - **Lean formalization environment**: `elan 4.5.0`, Lean `leanprover/lean4:v4.36.0`, Mathlib4 `v4.36.0` (commit `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`).
@@ -62,8 +63,8 @@ Unrestricted degree SAT encoding with translation symmetry breaking $f(1,1) = 0$
 - There is a unique abelian group of order $34 = 2 \cdot 17$, namely $\mathbb{Z}_{34}$.
 - All $\binom{16}{2} = 120$ inverse-closed connection sets of size $5$ (containing the unique involution $17$ and two non-involution inverse pairs) fall into $16$ $\mathrm{Aut}(\mathbb{Z}_{34})$-isomorphism classes.
 - Fixed-$S$ SAT encoding with translation symmetry breaking $f(2,2) = 0$ and the tightness clause ($W$ independent) solved all **120/120** instances: **100% UNSAT** in 6.06s total (~0.02–0.05s per instance).
-- **Structural diagnosis** (`check_z34_relations.py`, `diagnose_z34.py`):
-  - For **14 of the 16** isomorphism classes (104 of 120 sets), $17 \notin S_4 + S_4 + S_4$, yielding a 3-line pure proof ($5 \mid |E_{17}| = 8$, contradiction).
+- **Structural diagnosis** (now independently verified in `verify.py` and formalized in `GridConjecture.lean`):
+  - For **14 of the 16** isomorphism classes (104 of 120 sets), $17 \notin S_4 + S_4 + S_4$, yielding a direct band-parity proof ($10 \mid 16$, equivalently $5 \mid 8$, contradiction).
   - For the remaining **2 of the 16** isomorphism classes (`S = {1, 8, 17, 26, 33}` and `S = {1, 9, 17, 25, 33}`, 16 of 120 sets), both satisfy the unique relation $\tau = 2a + b$ up to sign/swap, and fail even at a single $3 \times 3$ subgrid ($P_3 \square P_3$) around an interior vertex.
 
 ### B3. Exhaustive degree-4 fixed-$S$ SAT verification for $r = 5$, $N = 30, \dots, 34$
@@ -86,7 +87,7 @@ Independent computational sanity check of the structural $d = 4$ rigidity proof 
 
 ## Failed / Abandoned Approaches
 
-- **Maximal-clique enumeration on complement graphs (`explore_z34.py`)**: Attempted to enumerate all independent sets of size 9 in $\mathrm{Cay}(\mathbb{Z}_{34}, S)$ via `networkx.find_cliques` on the 28-regular complement graph. Interrupted after 72s and replaced with CaDiCaL SAT solving (2–6s for all 120 sets) and subsequently superseded completely by the computer-free algebraic proof.
+- **Maximal-clique enumeration on complement graphs** (exploratory prototype, later removed during cleanup): Attempted to enumerate all independent sets of size 9 in $\mathrm{Cay}(\mathbb{Z}_{34}, S)$ via `networkx.find_cliques` on the 28-regular complement graph. Interrupted after 72s and replaced with CaDiCaL SAT solving (2.67s wall across 4 workers for all 120 sets) and subsequently superseded completely by the algebraic proof.
 - **Full `import Mathlib` in Lean 4**: Loading all ~9,117 Mathlib modules over network storage was slow; switched to targeted imports (`Mathlib.Data.ZMod.Basic`, `Mathlib.GroupTheory.OrderOfElement`, etc.) and relocated the `.lake` cache to local disk for rapid iteration.
 
 ## Parallel Compute Optimization and Resource Accounting
@@ -110,6 +111,6 @@ Independent computational sanity check of the structural $d = 4$ rigidity proof 
 
 ## Outcome
 
-**Status: PROVED AND LEAN VERIFIED.**
+**Status: PROVED AND LEAN VERIFIED**
 
 All searches found **zero counterexamples** and **zero timeouts**, and the structural obstructions discovered during Phase 2 and Phase 3 yielded a **complete general mathematical proof** of $\eta(P_r \square P_r) = r(r+2)$ for every $r \ge 3$, formally verified in Lean 4 (`GridConjecture.lean`, Mathlib4 `v4.36.0`) with zero `sorry`, zero warnings, zero `native_decide`, and axiom set strictly `[propext, Classical.choice, Quot.sound]`.

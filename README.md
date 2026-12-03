@@ -60,7 +60,12 @@ python3 search.py --workers 4
 ```
 Optional flags: `--timeout <seconds>`, `--checkpoint <file.jsonl>`, `--r-max-affine <int>`.
 
-### 3. Lean 4 Formal Verification
+### 3. Multi-Core SAT Scaling Benchmark ($r = 5, 6$, 1,984 Instances)
+```bash
+python3 benchmark_cpu.py --worker-counts 4,16,32 --out-dir benchmarks
+```
+
+### 4. Lean 4 Formal Verification
 ```bash
 lake exe cache get
 lake env lean GridConjecture.lean
