@@ -1,7 +1,8 @@
 # Resolution of the Fokam Souop–Bitjoka Grid Conjecture (Problem 6)
 
+[![Verify Lean 4 Proof and Python Suite](https://github.com/aggie7375/fokam-souop-bitjoka-grid-conjecture/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/aggie7375/fokam-souop-bitjoka-grid-conjecture/actions/workflows/verify.yml)
+
 **Status: PROVED AND LEAN VERIFIED**
-[![Verify Lean 4 Proof and Python Suite](https://github.com/aggie7375/fokam-souop-bitjoka-grid-conjecture/actions/workflows/verify.yml/badge.svg)](https://github.com/aggie7375/fokam-souop-bitjoka-grid-conjecture/actions/workflows/verify.yml)
 
 This repository contains a complete mathematical proof, a zero-`sorry` Lean 4 formalization (`GridConjecture.lean`), an independent standard-library Python verifier (`verify.py`), and a parallel CaDiCaL SAT computational search suite (`search.py`) resolving **Problem 6 of Section 9** of:
 
