@@ -148,7 +148,7 @@ Now examine a corner $c_k$ between a neighbor with diff $s \in \{a, -a\}$ and a 
   - $t_2 = j' \implies 2s = j + j' = i_1 + i_2$.
 
 Notice what happens if $2a = i_1 + i_2$: then $2(-a) = -(i_1 + i_2) = i_1 + i_2 = 2a$, so $4a = 0$, again giving $|\Gamma| \mid 16$, contradiction!
-Wait: what if $2a \ne i_1 + i_2$? Wait — check $t_2 = j'$ carefully: $2s = j + j' \implies 2s = i_1 + i_2$, whose double is $4s = 2i_1 + 2i_2 = 0$, so $4a = 0$, so $|\Gamma| \mid 16$, contradiction!
+What if $2a \ne i_1 + i_2$? Check $t_2 = j'$ carefully: $2s = j + j' \implies 2s = i_1 + i_2$, whose double is $4s = 2i_1 + 2i_2 = 0$, so $4a = 0$, so $|\Gamma| \mid 16$, contradiction!
 
 Therefore **every corner around every interior vertex closes as a parallelogram**: $f(c_k) - f(u) = s + j$!
 Now split by $r \ge 4$ vs $r = 3$:
