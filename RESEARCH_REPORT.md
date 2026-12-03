@@ -304,7 +304,7 @@ theorem fokam_souop_bitjoka_grid_conjecture (r : ℕ) (hr : 3 ≤ r) :
 
 - **Scope**: Our theorem resolves $\eta(P_r \square P_r) = r(r+2)$ for all square grids with $r \ge 3$ (the exact scope of Problem 6). Rectangular grids $P_r \square P_s$ ($r \ne s$), higher-dimensional grids $P_r^{\square k}$ ($k \ge 3$), and non-abelian Cayley hosts are outside the statement of Problem 6 and remain open for future study.
 - **Computational check inside Lean**: The three tiny finite local-wheel checks (`checkZ14d5_spec` on 15 sets, `checkZ14d6_spec` on 20 sets, and `checkZ34d5_spec` on 16 sets) are discharged by pure Lean 4 kernel reduction (`by decide`), which adds zero axioms outside Lean's kernel, rather than by hand-expanded case trees.
-- **Dedicated compute node**: An optional 32-vCPU / 128 GB compute node was available in the workspace environment but was not started ($0 billed), because the full universal theorem was proved analytically and verified in Lean 4 on the default CPU environment.
+- **Dedicated 32-vCPU / 128 GB compute benchmark**: A bounded scaling benchmark (`benchmark_cpu.py`) was executed on the dedicated `cpu-32c128g` node (32 vCPUs, 119.19 GiB RAM) at 4, 16, and 32 workers across 1,984 independent CaDiCaL SAT instances ($r = 5$ and $r = 6$, fresh persistent checkpoints). All runs completed with 0 timeouts and 1,984/1,984 UNSAT (`43.11 s` at 4w, `13.94 s` at 16w, `10.94 s` / `181.4 jobs/s` / `1,923.3 MiB` aggregate peak RSS at 32w; total active compute `68.02 s` $\approx \$0.0276$ at `$1.46/hr`, zero additional credits purchased). Full telemetry is recorded in `SEARCH_LOG.md`, `VERIFICATION_LOG.txt`, and `benchmarks/benchmark_results.json`.
 
 ---
 

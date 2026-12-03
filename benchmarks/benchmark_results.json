@@ -1,0 +1,68 @@
+{
+  "host": {
+    "hostname": "qualia-sandbox",
+    "logical_cpus": 32,
+    "ram_gib": 119.19
+  },
+  "workload_size": 1984,
+  "smoke": false,
+  "total_benchmark_wall_s": 68.023,
+  "estimated_node_cost_usd_at_1_46_hr": 0.0276,
+  "recommended_workers": 32,
+  "runs": [
+    {
+      "workers": 4,
+      "total_jobs": 1984,
+      "completed": 1984,
+      "unsat": 1984,
+      "sat": 0,
+      "timeout": 0,
+      "incomplete": 0,
+      "wall_s": 43.112,
+      "total_cpu_s": 168.77,
+      "effective_cores": 3.91,
+      "worker_cpu_util_pct": 97.9,
+      "agg_peak_rss_mib": 289.7,
+      "jobs_per_sec": 46.02,
+      "checkpoint_file": "benchmarks/ckpt_w4/checkpoint.jsonl",
+      "checkpoint_lines": 1984,
+      "speedup_vs_first": 1.0
+    },
+    {
+      "workers": 16,
+      "total_jobs": 1984,
+      "completed": 1984,
+      "unsat": 1984,
+      "sat": 0,
+      "timeout": 0,
+      "incomplete": 0,
+      "wall_s": 13.937,
+      "total_cpu_s": 211.48,
+      "effective_cores": 15.17,
+      "worker_cpu_util_pct": 94.8,
+      "agg_peak_rss_mib": 996.5,
+      "jobs_per_sec": 142.35,
+      "checkpoint_file": "benchmarks/ckpt_w16/checkpoint.jsonl",
+      "checkpoint_lines": 1984,
+      "speedup_vs_first": 3.09
+    },
+    {
+      "workers": 32,
+      "total_jobs": 1984,
+      "completed": 1984,
+      "unsat": 1984,
+      "sat": 0,
+      "timeout": 0,
+      "incomplete": 0,
+      "wall_s": 10.936,
+      "total_cpu_s": 315.08,
+      "effective_cores": 28.81,
+      "worker_cpu_util_pct": 90.0,
+      "agg_peak_rss_mib": 1923.3,
+      "jobs_per_sec": 181.42,
+      "checkpoint_file": "benchmarks/ckpt_w32/checkpoint.jsonl",
+      "checkpoint_lines": 1984,
+      "speedup_vs_first": 3.94
+    }
+  ]
+}

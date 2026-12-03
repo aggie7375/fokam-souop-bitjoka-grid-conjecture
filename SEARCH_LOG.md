@@ -96,7 +96,17 @@ Independent computational sanity check of the structural $d = 4$ rigidity proof 
   - Strategy B2 ($r=5, N=34, d=5$, 120 instances): `2.67s` wall (vs `6.06s` serial) — 120/120 UNSAT, 0 timeouts.
   - Strategy B3 ($r=5, N=30\text{--}34, d=4$, 597 instances across all 11 abelian groups): `8.52s` wall (vs `25.32s` serial) — 597/597 UNSAT, 0 timeouts.
   - Combined benchmark: `11.33s` wall clock, `40.63s` total CPU time (`3.6×` speedup on 4 vCPUs), `60.9 MiB` peak RSS.
-- **Dedicated 32-vCPU / 128 GB compute node**: Remained **unstarted** ($0.00 billed of the available compute budget), because the complete universal proof for all $r \ge 3$ was discovered analytically and formally verified in Lean 4 on the free default workspace CPU.
+- **Dedicated 32-vCPU / 128 GB compute node (`cpu-32c128g`, `d9ecddaa08b141cda26eff284c83b2d4`, 32 logical CPUs, 119.19 GiB RAM, `$1.46/hr`)**:
+  Executed `python3 benchmark_cpu.py --worker-counts 4,16,32 --out-dir benchmarks` on an identical 1,984-instance representative workload (all 717 $r = 5$ instances [$N = 30\text{--}34, d = 4$ + $\mathbb{Z}_{34}, d = 5$] plus all 1,267 $r = 6$ instances [$N = 42\text{--}47$, all 8 abelian groups, $d = 4$ triangle-free generating]) with fresh persistent checkpoint directories (`benchmarks/ckpt_w4/`, `benchmarks/ckpt_w16/`, `benchmarks/ckpt_w32/`):
+
+  | Workers | Total Jobs | UNSAT | SAT | TIMEOUT / INCOMPLETE | Wall Time (s) | Total CPU (s) | Effective Cores | Worker CPU Util (%) | Aggregate Peak RSS (MiB) | Throughput (jobs/s) | Speedup vs 4w |
+  |--------:|-----------:|------:|----:|---------------------:|--------------:|--------------:|----------------:|--------------------:|-------------------------:|--------------------:|--------------:|
+  | 4 | 1,984 | 1,984 | 0 | 0 / 0 | 43.11 | 168.77 | 3.91 | 97.9% | 289.7 | 46.0 | 1.00× |
+  | 16 | 1,984 | 1,984 | 0 | 0 / 0 | 13.94 | 211.48 | 15.17 | 94.8% | 996.5 | 142.3 | 3.09× |
+  | 32 | 1,984 | 1,984 | 0 | 0 / 0 | 10.94 | 315.08 | 28.81 | 90.0% | 1,923.3 | 181.4 | 3.94× |
+
+  - **Hardware scaling diagnosis & recommendation**: Per-instance CPU time rises modestly from 16 to 32 workers (211.48 s → 315.08 s) due to SMT/hyperthreading on 16 physical / 32 logical cores, yet **32 workers** delivers the fastest wall-clock time (**10.94 s**, **181.4 jobs/s**, 27% faster than 16 workers and 3.94× faster than 4 workers) while consuming only **1.88 GiB (1.6%)** of the 119.19 GiB available RAM (~60 MiB/worker). **Recommended worker count on `cpu-32c128g`: 32 workers** for minimum wall-clock time (or 16 workers if optimizing per-core CPU efficiency at 94.8% on heavier per-worker memory loads).
+  - **Compute spend**: Total benchmark wall time was **68.02 s** (**$0.0276** active compute at `$1.46/hr`, <$0.40 total including automatic idle-out; covered by existing promotional/weekly compute budget with zero additional credits purchased). All 1,267 $r = 6, N \in [42, 47]$ degree-4 generating triangle-free instances were also exhaustively confirmed 100% UNSAT.
 
 ## Outcome
 

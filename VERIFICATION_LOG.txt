@@ -100,3 +100,18 @@ Command: ['bash', '-c', 'export PATH="$HOME/.elan/bin:$PATH" && lake env lean Gr
 Exit code: 0 | Wall time: 486.65s
 --- STDOUT ---
 'GridConjecture.fokam_souop_bitjoka_grid_conjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+## 5. Dedicated 32-vCPU / 128 GB Scaling Benchmark (python3 -u benchmark_cpu.py --worker-counts 4,16,32 --out-dir benchmarks)
+Node: d9ecddaa08b141cda26eff284c83b2d4 (cpu-32c128g, 32 logical CPUs, 119.19 GiB RAM, $1.46/hr)
+Exit code: 0 | Total benchmark wall time: 68.02s | Active compute cost: $0.0276
+--- STDOUT ---
+Host: qualia-sandbox | CPUs: 32 | RAM: 119.19 GiB
+Built workload: 1984 independent CaDiCaL SAT instances in 0.26s
+--- Running workers=4 (fresh checkpoint: benchmarks/ckpt_w4) ---
+  w= 4: wall=43.11s | cpu=168.77s | eff_cores=3.91 (97.9% of 4) | agg_peak_rss=289.7 MiB | UNSAT=1984, SAT=0, TIMEOUT=0, INCOMPLETE=0 | 46.0 jobs/s
+--- Running workers=16 (fresh checkpoint: benchmarks/ckpt_w16) ---
+  w=16: wall=13.94s | cpu=211.48s | eff_cores=15.17 (94.8% of 16) | agg_peak_rss=996.5 MiB | UNSAT=1984, SAT=0, TIMEOUT=0, INCOMPLETE=0 | 142.3 jobs/s
+--- Running workers=32 (fresh checkpoint: benchmarks/ckpt_w32) ---
+  w=32: wall=10.94s | cpu=315.08s | eff_cores=28.81 (90.0% of 32) | agg_peak_rss=1923.3 MiB | UNSAT=1984, SAT=0, TIMEOUT=0, INCOMPLETE=0 | 181.4 jobs/s
+Saved benchmarks/benchmark_results.json | total_wall=68.02s | est_compute_usd=$0.0276
+Recommended worker count: 32 (181.4 jobs/s, 3.94x vs w=4)

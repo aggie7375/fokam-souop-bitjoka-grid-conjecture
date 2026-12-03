@@ -36,7 +36,9 @@ Zero `sorry`, zero `admit`, zero custom axioms, zero `native_decide` / `Lean.ofR
 | `RESEARCH_REPORT.md` | Full human-readable mathematical proof, discovery methodology, and correspondence audit |
 | `verify.py` | Independent exact-arithmetic verifier using only the Python standard library |
 | `search.py` | Exhaustive HNF affine lattice search and parallel CaDiCaL 1.9.5 SAT suite |
-| `SEARCH_LOG.md` | Complete record of searches, timings, parallel benchmarks, and novelty checks |
+| `benchmark_cpu.py` | 4/16/32-worker scaling benchmark with `/proc` aggregate peak RSS and fresh checkpoints |
+| `benchmarks/benchmark_results.json` | Measured 32-vCPU/128 GB scaling results across 1,984 independent SAT instances |
+| `SEARCH_LOG.md` | Complete record of searches, timings, 32-vCPU parallel benchmarks, and novelty checks |
 | `VERIFICATION_LOG.txt` | Verbatim outputs and exit codes from `verify.py`, `search.py`, and Lean 4 compilation |
 
 ## Dependencies
@@ -68,4 +70,5 @@ lake env lean GridConjecture.lean
 
 - `python3 verify.py`: **PASS** (exit code 0) — Proposition 4.4 witnesses verified for $r = 3, \dots, 20$; 6 adversarial mutations rejected; Erdős–Kelly degree classification verified for $r = 3, \dots, 200$; all 93 connection sets for $r = 3, N \le 14$ and all 120 degree-5 sets on $\mathbb{Z}_{34}$ refuted; packing set $K_r$ verified for $r = 3, \dots, 100$.
 - `python3 search.py --workers 4`: **PASS** (exit code 0, 0 timeouts, 0 counterexamples) — 11.33 s wall clock across 4 workers (3.6× speedup, 60.9 MiB peak RSS).
+- `python3 benchmark_cpu.py --worker-counts 4,16,32` on dedicated `cpu-32c128g` (32 vCPUs, 119.19 GiB RAM): **PASS** (exit code 0, 1,984/1,984 UNSAT across $r = 5$ and $r = 6$, 0 timeouts) — 4w: `43.11 s` (`289.7 MiB` agg. RSS), 16w: `13.94 s` (`996.5 MiB`), 32w: **`10.94 s`** (`1,923.3 MiB`, `181.4 jobs/s`, 3.94× vs 4w, 90.0% logical-core util); recommended setting: **32 workers**.
 - `lake env lean GridConjecture.lean`: **PASS** (exit code 0, zero warnings, zero errors) — `#print axioms` reports strictly `[propext, Classical.choice, Quot.sound]`.
